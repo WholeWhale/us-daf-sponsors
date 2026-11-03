@@ -28,6 +28,7 @@
   "filings": "9,820"
  },
  "x_corrections": "https://nonprofitnewsfeed.com/daf/data/#request",
+ "x_repository": "https://github.com/WholeWhale/us-daf-sponsors",
  "resources": [
   {
    "name": "daf-sponsors",
@@ -35,7 +36,7 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 940984,
+   "bytes": 940966,
    "description": "One row per sponsor, from its latest return.",
    "schema": {
     "fields": [
@@ -326,7 +327,7 @@
    "format": "json",
    "mediatype": "application/json",
    "encoding": "utf-8",
-   "bytes": 5250681,
+   "bytes": 5250663,
    "description": "The same sponsors as one JSON file, each with its filings nested.",
    "schema": {
     "fields": [
