@@ -1,0 +1,520 @@
+{
+ "name": "us-daf-sponsors",
+ "title": "U.S. Donor-Advised Fund Sponsors",
+ "version": "2026-11-03",
+ "created": "2026-11-03",
+ "homepage": "https://nonprofitnewsfeed.com/daf/data/",
+ "description": "Every U.S. charity that reports donor-advised funds on IRS Form 990 Schedule D Part I, with up to six years of filings each. Figures are as filed; derived fields say how they were made. Data from IRS e-file returns processed 2020 to 2026; sponsors' latest returns are mostly tax year 2024. Filings build 2026-10-28; websites checked 2026-11-03.",
+ "licenses": [
+  {
+   "name": "CC-BY-4.0",
+   "title": "Creative Commons Attribution 4.0",
+   "path": "https://creativecommons.org/licenses/by/4.0/"
+  }
+ ],
+ "x_citation": "Nonprofit News Feed, U.S. Donor-Advised Fund Sponsor Directory (version 2026-11-03), https://nonprofitnewsfeed.com/daf/data/. Data from IRS Form 990 e-file returns.",
+ "sources": [
+  {
+   "title": "IRS Form 990 e-file data",
+   "path": "https://www.irs.gov/charities-non-profits/form-990-series-downloads"
+  },
+  {
+   "title": "IRS Exempt Organizations Business Master File",
+   "path": "https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf"
+  }
+ ],
+ "x_counts": {
+  "sponsors": "2,193",
+  "filings": "9,820"
+ },
+ "x_corrections": "https://nonprofitnewsfeed.com/daf/data/#request",
+ "resources": [
+  {
+   "name": "daf-sponsors",
+   "path": "daf-sponsors.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "bytes": 940984,
+   "description": "One row per sponsor, from its latest return.",
+   "schema": {
+    "fields": [
+     {
+      "name": "ein",
+      "type": "string",
+      "description": "Employer Identification Number, 9 digits with leading zeros",
+      "x_source": "Form 990, as filed"
+     },
+     {
+      "name": "name",
+      "type": "string",
+      "description": "Name shown in the directory: the name on the sponsor's own website for the largest sponsors, otherwise the legal name reformatted",
+      "x_source": "Nonprofit News Feed, from the sponsor's website or the legal name"
+     },
+     {
+      "name": "legal_name",
+      "type": "string",
+      "description": "Legal name, including IRS name line 2",
+      "x_source": "Form 990, as filed"
+     },
+     {
+      "name": "category",
+      "type": "string",
+      "description": "Sponsor type (see /daf/glossary/#sponsor-type)",
+      "x_source": "Assigned by Nonprofit News Feed AI Defined Categories"
+     },
+     {
+      "name": "city",
+      "type": "string",
+      "description": "City of the filing address",
+      "x_source": "Form 990, as filed"
+     },
+     {
+      "name": "state",
+      "type": "string",
+      "description": "State of the filing address",
+      "x_source": "Form 990, as filed"
+     },
+     {
+      "name": "zip",
+      "type": "string",
+      "description": "ZIP code of the filing address",
+      "x_source": "Form 990, as filed"
+     },
+     {
+      "name": "website",
+      "type": "string",
+      "description": "Website, only when it loaded and named the organization at the last check; blank otherwise",
+      "x_source": "Form 990 or the sponsor's own site, checked by Nonprofit News Feed"
+     },
+     {
+      "name": "website_status",
+      "type": "string",
+      "description": "verified, or why the website is blank: none_filed, unreachable, parked, hijacked, unverified",
+      "x_source": "Nonprofit News Feed website check"
+     },
+     {
+      "name": "website_checked",
+      "type": "date",
+      "description": "Date of the website check",
+      "x_source": "Nonprofit News Feed website check"
+     },
+     {
+      "name": "phone",
+      "type": "string",
+      "description": "Phone number",
+      "x_source": "Form 990, as filed"
+     },
+     {
+      "name": "regional_focus",
+      "type": "string",
+      "description": "Where the sponsor concentrates its giving",
+      "x_source": "Derived by Nonprofit News Feed from the type and Schedule F"
+     },
+     {
+      "name": "regional_focus_basis",
+      "type": "string",
+      "description": "How regional_focus was decided",
+      "x_source": "Derived by Nonprofit News Feed"
+     },
+     {
+      "name": "ntee",
+      "type": "string",
+      "description": "NTEE activity code",
+      "x_source": "IRS Business Master File"
+     },
+     {
+      "name": "ruling_year",
+      "type": "integer",
+      "description": "Year the IRS recognized the organization as tax-exempt",
+      "x_source": "IRS Business Master File"
+     },
+     {
+      "name": "tax_year",
+      "type": "integer",
+      "description": "IRS tax year of the latest return (the year the fiscal year starts)",
+      "x_source": "Form 990, as filed"
+     },
+     {
+      "name": "tax_period_end",
+      "type": "date",
+      "description": "Last day of the fiscal year the latest return covers",
+      "x_source": "Form 990, as filed"
+     },
+     {
+      "name": "daf_count",
+      "type": "integer",
+      "description": "Donor-advised funds held at year end (Schedule D Part I line 1, column a)",
+      "x_source": "Form 990, as filed, Schedule D"
+     },
+     {
+      "name": "daf_contributions",
+      "type": "integer",
+      "description": "Contributions to DAFs during the year, USD (Schedule D Part I line 2, column a)",
+      "x_source": "Form 990, as filed, Schedule D"
+     },
+     {
+      "name": "daf_grants",
+      "type": "integer",
+      "description": "Grants from DAFs during the year, USD (Schedule D Part I line 3, column a)",
+      "x_source": "Form 990, as filed, Schedule D"
+     },
+     {
+      "name": "daf_eoy_value",
+      "type": "integer",
+      "description": "Value of DAFs at year end, USD (Schedule D Part I line 4, column a)",
+      "x_source": "Form 990, as filed, Schedule D"
+     },
+     {
+      "name": "payout_rate",
+      "type": "number",
+      "description": "daf_grants divided by DAF value at the end of the prior year; blank without a prior return",
+      "x_source": "Calculated by Nonprofit News Feed"
+     },
+     {
+      "name": "data_note",
+      "type": "string",
+      "description": "Why a row is marked as an outlier, if it is",
+      "x_source": "Calculated by Nonprofit News Feed"
+     },
+     {
+      "name": "other_funds_count",
+      "type": "integer",
+      "description": "Other funds held (agency, field-of-interest and similar), count (Schedule D Part I line 1, column b)",
+      "x_source": "Form 990, as filed, Schedule D"
+     },
+     {
+      "name": "other_funds_eoy_value",
+      "type": "integer",
+      "description": "Other funds, value at year end, USD (Schedule D Part I line 4, column b)",
+      "x_source": "Form 990, as filed, Schedule D"
+     },
+     {
+      "name": "total_assets",
+      "type": "integer",
+      "description": "The organization's total assets at year end, USD",
+      "x_source": "Form 990, as filed"
+     },
+     {
+      "name": "grants_foreign_regions",
+      "type": "string",
+      "description": "Regions of grants outside the U.S.",
+      "x_source": "Form 990, as filed, Schedule F"
+     },
+     {
+      "name": "directory_url",
+      "type": "string",
+      "description": "Sponsor page on nonprofitnewsfeed.com; blank for sponsors listed without a page",
+      "x_source": "Nonprofit News Feed"
+     },
+     {
+      "name": "propublica_url",
+      "type": "string",
+      "description": "The organization on ProPublica Nonprofit Explorer",
+      "x_source": "Nonprofit News Feed"
+     },
+     {
+      "name": "object_id",
+      "type": "string",
+      "description": "IRS e-file object ID of the latest return, for tracing every figure to its filing",
+      "x_source": "IRS e-file index"
+     }
+    ],
+    "primaryKey": [
+     "ein"
+    ]
+   }
+  },
+  {
+   "name": "daf-filings",
+   "path": "daf-filings.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "bytes": 1243223,
+   "description": "One row per sponsor per tax year (up to six years), for trends and payout over time.",
+   "schema": {
+    "fields": [
+     {
+      "name": "ein",
+      "type": "string",
+      "description": "Employer Identification Number",
+      "x_source": "Form 990, as filed"
+     },
+     {
+      "name": "name",
+      "type": "string",
+      "description": "Name shown in the directory",
+      "x_source": "Nonprofit News Feed"
+     },
+     {
+      "name": "category",
+      "type": "string",
+      "description": "Sponsor type",
+      "x_source": "Assigned by Nonprofit News Feed AI Defined Categories"
+     },
+     {
+      "name": "state",
+      "type": "string",
+      "description": "State of the filing address",
+      "x_source": "Form 990, as filed"
+     },
+     {
+      "name": "tax_year",
+      "type": "integer",
+      "description": "IRS tax year of this return",
+      "x_source": "Form 990, as filed"
+     },
+     {
+      "name": "tax_period_end",
+      "type": "date",
+      "description": "Last day of the fiscal year this return covers",
+      "x_source": "Form 990, as filed"
+     },
+     {
+      "name": "daf_eoy_value",
+      "type": "integer",
+      "description": "Value of DAFs at year end, USD",
+      "x_source": "Form 990, as filed, Schedule D"
+     },
+     {
+      "name": "daf_grants",
+      "type": "integer",
+      "description": "Grants from DAFs during the year, USD",
+      "x_source": "Form 990, as filed, Schedule D"
+     },
+     {
+      "name": "daf_count",
+      "type": "integer",
+      "description": "DAFs held at year end (latest return only)",
+      "x_source": "Form 990, as filed, Schedule D"
+     },
+     {
+      "name": "daf_contributions",
+      "type": "integer",
+      "description": "Contributions to DAFs, USD (latest return only)",
+      "x_source": "Form 990, as filed, Schedule D"
+     },
+     {
+      "name": "payout_rate",
+      "type": "number",
+      "description": "daf_grants over the prior year's daf_eoy_value; blank when that year is missing or under $1M, as on sponsor pages",
+      "x_source": "Calculated by Nonprofit News Feed"
+     },
+     {
+      "name": "is_latest",
+      "type": "boolean",
+      "description": "This is the sponsor's latest return",
+      "x_source": "Nonprofit News Feed"
+     },
+     {
+      "name": "object_id",
+      "type": "string",
+      "description": "IRS e-file object ID of this return",
+      "x_source": "IRS e-file index"
+     }
+    ],
+    "primaryKey": [
+     "ein",
+     "tax_year"
+    ]
+   }
+  },
+  {
+   "name": "daf-sponsors-json",
+   "path": "daf-sponsors.json",
+   "format": "json",
+   "mediatype": "application/json",
+   "encoding": "utf-8",
+   "bytes": 5250681,
+   "description": "The same sponsors as one JSON file, each with its filings nested.",
+   "schema": {
+    "fields": [
+     {
+      "name": "ein",
+      "type": "string",
+      "description": "Employer Identification Number, 9 digits with leading zeros",
+      "x_source": "Form 990, as filed"
+     },
+     {
+      "name": "name",
+      "type": "string",
+      "description": "Name shown in the directory: the name on the sponsor's own website for the largest sponsors, otherwise the legal name reformatted",
+      "x_source": "Nonprofit News Feed, from the sponsor's website or the legal name"
+     },
+     {
+      "name": "legal_name",
+      "type": "string",
+      "description": "Legal name, including IRS name line 2",
+      "x_source": "Form 990, as filed"
+     },
+     {
+      "name": "category",
+      "type": "string",
+      "description": "Sponsor type (see /daf/glossary/#sponsor-type)",
+      "x_source": "Assigned by Nonprofit News Feed AI Defined Categories"
+     },
+     {
+      "name": "city",
+      "type": "string",
+      "description": "City of the filing address",
+      "x_source": "Form 990, as filed"
+     },
+     {
+      "name": "state",
+      "type": "string",
+      "description": "State of the filing address",
+      "x_source": "Form 990, as filed"
+     },
+     {
+      "name": "zip",
+      "type": "string",
+      "description": "ZIP code of the filing address",
+      "x_source": "Form 990, as filed"
+     },
+     {
+      "name": "website",
+      "type": "string",
+      "description": "Website, only when it loaded and named the organization at the last check; blank otherwise",
+      "x_source": "Form 990 or the sponsor's own site, checked by Nonprofit News Feed"
+     },
+     {
+      "name": "website_status",
+      "type": "string",
+      "description": "verified, or why the website is blank: none_filed, unreachable, parked, hijacked, unverified",
+      "x_source": "Nonprofit News Feed website check"
+     },
+     {
+      "name": "website_checked",
+      "type": "date",
+      "description": "Date of the website check",
+      "x_source": "Nonprofit News Feed website check"
+     },
+     {
+      "name": "phone",
+      "type": "string",
+      "description": "Phone number",
+      "x_source": "Form 990, as filed"
+     },
+     {
+      "name": "regional_focus",
+      "type": "string",
+      "description": "Where the sponsor concentrates its giving",
+      "x_source": "Derived by Nonprofit News Feed from the type and Schedule F"
+     },
+     {
+      "name": "regional_focus_basis",
+      "type": "string",
+      "description": "How regional_focus was decided",
+      "x_source": "Derived by Nonprofit News Feed"
+     },
+     {
+      "name": "ntee",
+      "type": "string",
+      "description": "NTEE activity code",
+      "x_source": "IRS Business Master File"
+     },
+     {
+      "name": "ruling_year",
+      "type": "integer",
+      "description": "Year the IRS recognized the organization as tax-exempt",
+      "x_source": "IRS Business Master File"
+     },
+     {
+      "name": "tax_year",
+      "type": "integer",
+      "description": "IRS tax year of the latest return (the year the fiscal year starts)",
+      "x_source": "Form 990, as filed"
+     },
+     {
+      "name": "tax_period_end",
+      "type": "date",
+      "description": "Last day of the fiscal year the latest return covers",
+      "x_source": "Form 990, as filed"
+     },
+     {
+      "name": "daf_count",
+      "type": "integer",
+      "description": "Donor-advised funds held at year end (Schedule D Part I line 1, column a)",
+      "x_source": "Form 990, as filed, Schedule D"
+     },
+     {
+      "name": "daf_contributions",
+      "type": "integer",
+      "description": "Contributions to DAFs during the year, USD (Schedule D Part I line 2, column a)",
+      "x_source": "Form 990, as filed, Schedule D"
+     },
+     {
+      "name": "daf_grants",
+      "type": "integer",
+      "description": "Grants from DAFs during the year, USD (Schedule D Part I line 3, column a)",
+      "x_source": "Form 990, as filed, Schedule D"
+     },
+     {
+      "name": "daf_eoy_value",
+      "type": "integer",
+      "description": "Value of DAFs at year end, USD (Schedule D Part I line 4, column a)",
+      "x_source": "Form 990, as filed, Schedule D"
+     },
+     {
+      "name": "payout_rate",
+      "type": "number",
+      "description": "daf_grants divided by DAF value at the end of the prior year; blank without a prior return",
+      "x_source": "Calculated by Nonprofit News Feed"
+     },
+     {
+      "name": "data_note",
+      "type": "string",
+      "description": "Why a row is marked as an outlier, if it is",
+      "x_source": "Calculated by Nonprofit News Feed"
+     },
+     {
+      "name": "other_funds_count",
+      "type": "integer",
+      "description": "Other funds held (agency, field-of-interest and similar), count (Schedule D Part I line 1, column b)",
+      "x_source": "Form 990, as filed, Schedule D"
+     },
+     {
+      "name": "other_funds_eoy_value",
+      "type": "integer",
+      "description": "Other funds, value at year end, USD (Schedule D Part I line 4, column b)",
+      "x_source": "Form 990, as filed, Schedule D"
+     },
+     {
+      "name": "total_assets",
+      "type": "integer",
+      "description": "The organization's total assets at year end, USD",
+      "x_source": "Form 990, as filed"
+     },
+     {
+      "name": "grants_foreign_regions",
+      "type": "string",
+      "description": "Regions of grants outside the U.S.",
+      "x_source": "Form 990, as filed, Schedule F"
+     },
+     {
+      "name": "directory_url",
+      "type": "string",
+      "description": "Sponsor page on nonprofitnewsfeed.com; blank for sponsors listed without a page",
+      "x_source": "Nonprofit News Feed"
+     },
+     {
+      "name": "propublica_url",
+      "type": "string",
+      "description": "The organization on ProPublica Nonprofit Explorer",
+      "x_source": "Nonprofit News Feed"
+     },
+     {
+      "name": "object_id",
+      "type": "string",
+      "description": "IRS e-file object ID of the latest return, for tracing every figure to its filing",
+      "x_source": "IRS e-file index"
+     }
+    ],
+    "primaryKey": [
+     "ein"
+    ]
+   }
+  }
+ ]
+}
