@@ -6,6 +6,8 @@ Every U.S. charity that reports donor-advised funds on IRS Form 990 Schedule D P
 
 No field in this dataset was written by AI. Figures are as filed on IRS Form 990; every derived field says how it was made, and every row carries the IRS e-file object ID of the return it came from.
 
+**Before you analyze it, read [NOTES.md](NOTES.md):** tax years versus fiscal years, why the totals are not sector totals, account-count outliers, payout edge cases, and how sponsor types were assigned. If you point an AI tool at this repo, give it NOTES.md too.
+
 ## Files
 
 - [`daf-sponsors.csv`](daf-sponsors.csv): One row per sponsor, from its latest return.
