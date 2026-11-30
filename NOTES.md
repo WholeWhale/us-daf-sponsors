@@ -34,27 +34,30 @@ Read this before you analyze the files or point an AI model at them. Each note b
 
 ## Early estimate
 
-The /daf/ page carries an early estimate for the fiscal year after the latest DAFRC report (now fiscal 2025). It is an estimate, not a count, and it is recalculated on every build:
+The /daf/ page carries an early estimate for the fiscal year after the latest DAFRC report (now fiscal 2025). It is an estimate, not a count. It is recalculated on every build and will be replaced by the DAFRC's fiscal 2025 figures. Method (revised 2026-11-30 after an independent analyst review):
 
-1. Take every sponsor with returns ending in both years (2024 and 2025), about 12 months apart, with more than $0 in DAF assets in both. On the 2026-11-30 build that is 915 sponsors holding 66% of fiscal 2024 DAF assets; 92% of that sits at sponsors whose year ends June 30.
-2. For each sponsor type, compute the change in DAF assets, grants and contributions across those sponsors. A type uses the all-sponsor change when under 20% of its assets has filed.
-3. Grow each type's fiscal 2024 total (every return ending in 2024) by its change, and take the overall change.
-4. Apply that change to the DAFRC's fiscal 2024 totals.
-5. Predicted payout rate, shown on sponsor charts as a dashed segment after the last measured year: fiscal 2024 DAF grants grown by the estimated grant change, over fiscal 2024 DAF assets, from every return ending in 2024 (sponsors at $0 at year end left out). On the 2026-11-30 build: 22.9%, against 25.5% measured for fiscal 2024. The measured industry line stops at fiscal 2024 until most fiscal 2025 returns are in.
+1. Base: every return ending in 2024.
+2. A sponsor that has filed for 2025 counts at its filed 2025 figures, including short-period and wind-down returns (Ayco Charitable Foundation closed at $0).
+3. A sponsor not yet filed is grown at the rate of its sponsor type, measured on "pairs": filers with returns ending in both years, about 12 months apart, above $0 in both. A type uses the all-pair rate instead when its pairs cover under 20% of its 2024 assets, or when one sponsor holds over two thirds of its pair assets (NPT is 97% of National Independent pairs).
+4. The total change is applied to the DAFRC's fiscal 2024 totals. Payout is estimated grants over DAFRC's fiscal 2024 year-end assets.
 
-Back-test. For each fiscal year 2021 to 2024, the same method was run with only the sponsors that have already filed for 2025, applied to the DAFRC's prior year, and compared with the DAFRC's published figure. Miss, estimate vs published:
+On the 2026-11-30 build: 915 filers holding 66% of fiscal 2024 assets, 92% of it at sponsors whose year ends June 30. Fidelity Charitable, NPT, DAFgiving360 and Vanguard Charitable hold 80% of the filed assets. At the other 911 filers, assets rose 9.7%, grants fell 0.5% and contributions rose 12.8%.
+
+Back-test: for each fiscal year 2021 to 2024, the same method was run with only the sponsors that have already filed for 2025, applied to the DAFRC's prior year, and compared with the DAFRC's published figure. Miss, estimate vs published:
 
 | Fiscal year | DAF assets | Grants | Contributions | Payout rate (pts) |
 |---|---|---|---|---|
-| 2021 | +0.7% | +12.7% | -7.5% | +3.7 |
-| 2022 | +5.7% | -3.0% | +20.6% | -0.5 |
-| 2023 | -0.6% | -2.5% | -9.2% | -1.1 |
-| 2024 | +1.5% | +2.8% | -2.8% | +0.5 |
-| Average miss | 2.1% | 5.2% | 10.0% | 1.5 |
+| 2021 | +0.5% | +4.1% | -9.1% | +1.2 |
+| 2022 | +3.3% | -1.8% | +17.0% | -0.4 |
+| 2023 | -0.2% | -1.7% | -9.0% | -0.4 |
+| 2024 | -1.7% | +2.9% | -3.7% | +0.7 |
+| Average miss | 1.4% | 2.6% | 9.7% | 0.7 |
 
-The range on the page is the estimate moved by the worst miss. Contributions are shown only as a range. The misses have no steady direction, so no correction is applied. With every sponsor on file, the same method misses by 0.8% (assets), 2.1% (grants) and 1.6% (contributions), so most of the error comes from estimating December filers from June filers. The back-test uses today's data and the DAFRC's restated series, not what was on file at the time.
+The 90% range on the page is a prediction interval from these misses, centred on zero: t(0.95, 3) x standard deviation x sqrt(1 + 1/4), about 5.5% for assets, 8.1% for grants, 33% for contributions and 2.1 points for payout. Because published = estimate / (1 + miss), the bounds are estimate / (1 + h) to estimate / (1 - h). Contributions are shown only as a range. With four years, the interval is a guide, not a guarantee. The back-test uses today's data and the DAFRC's restated series, not what was on file at the time. With every sponsor on file, the method matches the DAFRC within 1.5% on assets in each year, so most of the error comes from estimating December filers from June filers.
 
-Limits: the sponsors not yet on file are mostly calendar-year filers, including most community foundations (35% filed). Their 2025 ran on a different calendar than a June filer's July 2024 to June 2025 year, so their growth is borrowed from the filers of their type. The page shows the estimate only while filers cover at least half of the base year's assets.
+The sponsor charts show a predicted industry payout on the directory's own sponsors (23.0% for fiscal 2025), continuing the measured industry line (25.5% for fiscal 2024). On the DAFRC's totals the same estimate gives 22.1%, against the DAFRC's 25.2% for fiscal 2024. Payout falls mainly because fiscal 2024 year-end assets, the denominator, rose 28%.
+
+Limits: sponsors not yet on file are mostly calendar-year filers, including most community foundations, and are grown at rates measured mostly over July 2024 to June 2025. March and September filers count toward 2025 by the year their fiscal year ends. The page shows the estimate only while filers cover at least half of the base year's assets.
 
 ## Account counts (`daf_count`)
 
