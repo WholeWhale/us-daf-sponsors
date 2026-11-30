@@ -1,8 +1,8 @@
 # U.S. Donor-Advised Fund Sponsors
 
-Every U.S. charity that reports donor-advised funds on IRS Form 990 Schedule D Part I, with up to six years of filings each. Figures are as filed; derived fields say how they were made. Data from IRS e-file returns processed 2020 to 2026; sponsors' latest returns are mostly tax year 2024. Filings build 2026-10-28; websites checked 2026-11-03.
+Every U.S. charity that reports donor-advised funds on IRS Form 990 Schedule D Part I, with up to six years of filings each. Figures are as filed; derived fields say how they were made. Data from IRS e-file returns processed 2020 to 2026; sponsors' latest returns are mostly tax year 2024. Filings build 2026-11-30; websites checked 2026-11-03.
 
-**Version 2026-11-03** · 2,193 sponsors · 9,820 sponsor-years · browse it at [nonprofitnewsfeed.com/daf](https://nonprofitnewsfeed.com/daf/)
+**Version 2026-11-30** · 2,193 sponsors · 9,820 sponsor-years · browse it at [nonprofitnewsfeed.com/daf](https://nonprofitnewsfeed.com/daf/)
 
 No field in this dataset was written by AI. Figures are as filed on IRS Form 990; every derived field says how it was made, and every row carries the IRS e-file object ID of the return it came from.
 
@@ -71,8 +71,8 @@ filings = pd.read_csv("https://nonprofitnewsfeed.com/wp-content/uploads/wwdata/d
 | `tax_period_end` | Last day of the fiscal year this return covers | Form 990, as filed |
 | `daf_eoy_value` | Value of DAFs at year end, USD | Form 990, as filed, Schedule D |
 | `daf_grants` | Grants from DAFs during the year, USD | Form 990, as filed, Schedule D |
-| `daf_count` | DAFs held at year end (latest return only) | Form 990, as filed, Schedule D |
-| `daf_contributions` | Contributions to DAFs, USD (latest return only) | Form 990, as filed, Schedule D |
+| `daf_count` | DAFs held at year end; blank when the filed count looks like a dollar amount | Form 990, as filed, Schedule D |
+| `daf_contributions` | Contributions to DAFs during the year, USD | Form 990, as filed, Schedule D |
 | `payout_rate` | daf_grants over the prior year's daf_eoy_value; blank when that year is missing or under $1M, as on sponsor pages | Calculated by Nonprofit News Feed |
 | `is_latest` | This is the sponsor's latest return | Nonprofit News Feed |
 | `object_id` | IRS e-file object ID of this return | IRS e-file index |
@@ -87,6 +87,6 @@ Use the [update request form](https://nonprofitnewsfeed.com/daf/data/#request) o
 
 The figures are public IRS records. The compilation, sponsor types and derived fields are released under [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/) (see [LICENSE](LICENSE)).
 
-> Nonprofit News Feed, U.S. Donor-Advised Fund Sponsor Directory (version 2026-11-03), https://nonprofitnewsfeed.com/daf/data/. Data from IRS Form 990 e-file returns.
+> Nonprofit News Feed, U.S. Donor-Advised Fund Sponsor Directory (version 2026-11-30), https://nonprofitnewsfeed.com/daf/data/. Data from IRS Form 990 e-file returns.
 
 Sources: [IRS Form 990 e-file data](https://www.irs.gov/charities-non-profits/form-990-series-downloads); [IRS Exempt Organizations Business Master File](https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf).

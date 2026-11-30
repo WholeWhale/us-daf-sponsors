@@ -5,20 +5,43 @@ Read this before you analyze the files or point an AI model at them. Each note b
 ## What a row is
 
 - `daf-sponsors.csv` has one row per sponsor, taken from its **latest** Form 990. Most latest returns are IRS tax year 2024 (1,574 sponsors). Others are 2025 (348), 2023 (218) or older (53). A row is a snapshot of that sponsor's latest year, not of one common year.
-- `daf-filings.csv` has one row per sponsor per tax year, up to six years. Use it for trends.
+- `daf-filings.csv` has one row per sponsor per return, up to six years, with all four Schedule D figures (accounts, contributions, grants, year-end value) for every year. Use it for trends.
 - Join on `ein`, and read it as text (`dtype={"ein": str}`), because it has leading zeros.
 
 ## Years
 
 - **IRS tax year is the year a fiscal year starts.** A June filer's "tax year 2024" runs July 2024 to June 2025. Fidelity, NPT, Schwab and Vanguard all file this way.
 - To compare across sponsors in time, group by the year of `tax_period_end`, not by `tax_year`. Grouping by `tax_year` lines up June 2025 balances for some sponsors against December 2024 balances for others, and it misplaces market peaks and dips.
-- History before 2021 is thin. 293 of the 796 returns indexed for 2020 are missing from the IRS 2020 bundles.
+- History before 2021 is thin. 293 of the 796 returns indexed for 2020 are missing from the IRS 2020 bundles, so fiscal 2020 sums run about 10% under published totals.
+- A sponsor that changed its fiscal year has a short-period return, so 21 sponsors have two returns ending in the same calendar year. When you sum by year, keep the one with the later `tax_period_end`.
+- The directory's **FY ending** column is the month and year of `tax_period_end`.
 
 ## Totals
 
 - **Summing the file does not give a sector total.** Fiscal years differ, and some sponsors file late, on paper, or not as e-file data.
 - For an industry figure, cite the [DAF Research Collaborative](https://www.dafresearchcollaborative.org/annual-daf-report/2025): FY2024, 1,512 sponsors, $327.87B in DAF assets, $64.60B in grants. The DAFRC imputes the sponsors it lacks data for.
-- As a check, this data's returns for periods ending in calendar 2024 add up to 1,908 sponsors, $322.1B in assets and $65.9B in grants. That is within 2% of the DAFRC figures.
+- As a check, this data summed by the year of `tax_period_end`, against the DAFRC's Annual DAF Report 2025 Updated Analysis Memo (April 2026):
+
+| Fiscal year | Returns | DAF assets | vs DAFRC | Grants | vs DAFRC | Contributions | vs DAFRC | Accounts | vs DAFRC |
+|---|---|---|---|---|---|---|---|---|---|
+| 2020 | 1,438 | $151.7B | -10.1% | $32.1B | -9.7% | $45.3B | -8.4% | 1.00M | -36.0% |
+| 2021 | 1,646 | $230.3B | -1.7% | $47.6B | -0.6% | $76.1B | -1.8% | 1.92M | +1.6% |
+| 2022 | 1,731 | $225.8B | -1.7% | $53.2B | -4.1% | $75.2B | -1.6% | 3.31M | +1.6% |
+| 2023 | 1,870 | $255.4B | -0.4% | $54.1B | -1.2% | $64.6B | -1.1% | 3.27M | +7.8% |
+| 2024 | 1,862 | $322.1B | -1.7% | $65.8B | +1.9% | $92.2B | +1.8% | 3.34M | -6.9% |
+
+  The DAFRC had filed data for 73% of fiscal 2024 DAF assets and imputed the rest, so neither column is a pure count. Account totals move with a few platforms (below) and with each source's sponsor list.
+
+## Early estimate
+
+The /daf/ page carries an early estimate for the fiscal year after the latest DAFRC report (now fiscal 2025). It is an estimate, not a count, and it is recalculated on every build:
+
+1. Take every sponsor with returns ending in both years (2024 and 2025), about 12 months apart, with more than $0 in DAF assets in both. On the 2026-11-30 build that is 915 sponsors holding 66% of fiscal 2024 DAF assets; 92% of that sits at sponsors whose year ends June 30.
+2. For each sponsor type, compute the change in DAF assets, grants and contributions across those sponsors. A type uses the all-sponsor change when under 20% of its assets has filed.
+3. Grow each type's fiscal 2024 total (every return ending in 2024) by its change, and take the overall change.
+4. Apply that change to the DAFRC's fiscal 2024 totals.
+
+Limits: the sponsors not yet on file are mostly calendar-year filers, including most community foundations (35% filed). Their 2025 ran on a different calendar than a June filer's July 2024 to June 2025 year, so their growth is borrowed from the filers of their type. The page shows the estimate only while filers cover at least half of the base year's assets.
 
 ## Account counts (`daf_count`)
 

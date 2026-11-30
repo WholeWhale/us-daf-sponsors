@@ -1,10 +1,10 @@
 {
  "name": "us-daf-sponsors",
  "title": "U.S. Donor-Advised Fund Sponsors",
- "version": "2026-11-03",
- "created": "2026-11-03",
+ "version": "2026-11-30",
+ "created": "2026-11-30",
  "homepage": "https://nonprofitnewsfeed.com/daf/data/",
- "description": "Every U.S. charity that reports donor-advised funds on IRS Form 990 Schedule D Part I, with up to six years of filings each. Figures are as filed; derived fields say how they were made. Data from IRS e-file returns processed 2020 to 2026; sponsors' latest returns are mostly tax year 2024. Filings build 2026-10-28; websites checked 2026-11-03.",
+ "description": "Every U.S. charity that reports donor-advised funds on IRS Form 990 Schedule D Part I, with up to six years of filings each. Figures are as filed; derived fields say how they were made. Data from IRS e-file returns processed 2020 to 2026; sponsors' latest returns are mostly tax year 2024. Filings build 2026-11-30; websites checked 2026-11-03.",
  "licenses": [
   {
    "name": "CC-BY-4.0",
@@ -12,7 +12,7 @@
    "path": "https://creativecommons.org/licenses/by/4.0/"
   }
  ],
- "x_citation": "Nonprofit News Feed, U.S. Donor-Advised Fund Sponsor Directory (version 2026-11-03), https://nonprofitnewsfeed.com/daf/data/. Data from IRS Form 990 e-file returns.",
+ "x_citation": "Nonprofit News Feed, U.S. Donor-Advised Fund Sponsor Directory (version 2026-11-30), https://nonprofitnewsfeed.com/daf/data/. Data from IRS Form 990 e-file returns.",
  "sources": [
   {
    "title": "IRS Form 990 e-file data",
@@ -232,7 +232,7 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 1243223,
+   "bytes": 1298208,
    "description": "One row per sponsor per tax year (up to six years), for trends and payout over time.",
    "schema": {
     "fields": [
@@ -287,13 +287,13 @@
      {
       "name": "daf_count",
       "type": "integer",
-      "description": "DAFs held at year end (latest return only)",
+      "description": "DAFs held at year end; blank when the filed count looks like a dollar amount",
       "x_source": "Form 990, as filed, Schedule D"
      },
      {
       "name": "daf_contributions",
       "type": "integer",
-      "description": "Contributions to DAFs, USD (latest return only)",
+      "description": "Contributions to DAFs during the year, USD",
       "x_source": "Form 990, as filed, Schedule D"
      },
      {
@@ -327,7 +327,7 @@
    "format": "json",
    "mediatype": "application/json",
    "encoding": "utf-8",
-   "bytes": 5250702,
+   "bytes": 5247495,
    "description": "The same sponsors as one JSON file, each with its filings nested.",
    "schema": {
     "fields": [
