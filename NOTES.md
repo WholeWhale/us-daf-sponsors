@@ -4,7 +4,7 @@ Read this before you analyze the files or point an AI model at them. Each note b
 
 ## What a row is
 
-- `daf-sponsors.csv` has one row per sponsor, taken from its **latest** Form 990. Most latest returns are IRS tax year 2024 (1,574 sponsors). Others are 2025 (348), 2023 (218) or older (53). A row is a snapshot of that sponsor's latest year, not of one common year.
+- `daf-sponsors.csv` has one row per sponsor, taken from its **latest** Form 990. By fiscal year end, latest returns end in 2025 (1,037 sponsors), 2024 (953), 2023 (171), 2026 (19) or earlier (13). A row is a snapshot of that sponsor's latest year, not of one common year.
 - `daf-filings.csv` has one row per sponsor per return, up to six years, with all four Schedule D figures (accounts, contributions, grants, year-end value) for every year. Use it for trends.
 - Join on `ein`, and read it as text (`dtype={"ein": str}`), because it has leading zeros.
 
@@ -14,7 +14,7 @@ Read this before you analyze the files or point an AI model at them. Each note b
 - To compare across sponsors in time, group by the year of `tax_period_end`, not by `tax_year`. Grouping by `tax_year` lines up June 2025 balances for some sponsors against December 2024 balances for others, and it misplaces market peaks and dips.
 - History before 2021 is thin. 293 of the 796 returns indexed for 2020 are missing from the IRS 2020 bundles, so fiscal 2020 sums run about 10% under published totals.
 - A sponsor that changed its fiscal year has a short-period return, so 21 sponsors have two returns ending in the same calendar year. When you sum by year, keep the one with the later `tax_period_end`.
-- The directory's **FY ending** column is the month and year of `tax_period_end`.
+- The website names every year by fiscal year end: the table's **FY ending** column, sponsor pages ("fiscal year ending June 2025"), their FY2020 to FY2025 charts, and the industry payout line. That is the month and year of `tax_period_end`, the same convention as the DAFRC. `tax_year` stays in the files because it is the IRS field.
 
 ## Totals
 

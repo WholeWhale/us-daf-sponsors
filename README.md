@@ -1,6 +1,6 @@
 # U.S. Donor-Advised Fund Sponsors
 
-Every U.S. charity that reports donor-advised funds on IRS Form 990 Schedule D Part I, with up to six years of filings each. Figures are as filed; derived fields say how they were made. Data from IRS e-file returns processed 2020 to 2026; sponsors' latest returns are mostly tax year 2024. Filings build 2026-11-30; websites checked 2026-11-03.
+Every U.S. charity that reports donor-advised funds on IRS Form 990 Schedule D Part I, with up to six years of filings each. Figures are as filed; derived fields say how they were made. Data from IRS e-file returns processed 2020 to 2026; sponsors' latest returns mostly cover fiscal years ending in 2024 or 2025. Filings build 2026-11-30; websites checked 2026-11-03.
 
 **Version 2026-11-30** · 2,193 sponsors · 9,820 sponsor-years · browse it at [nonprofitnewsfeed.com/daf](https://nonprofitnewsfeed.com/daf/)
 
@@ -11,7 +11,7 @@ No field in this dataset was written by AI. Figures are as filed on IRS Form 990
 ## Files
 
 - [`daf-sponsors.csv`](daf-sponsors.csv): One row per sponsor, from its latest return.
-- [`daf-filings.csv`](daf-filings.csv): One row per sponsor per tax year (up to six years), for trends and payout over time.
+- [`daf-filings.csv`](daf-filings.csv): One row per sponsor per return (up to six years), for trends and payout over time. Group by the year of tax_period_end for fiscal-year totals.
 - [`daf-sponsors.json`](daf-sponsors.json): The same sponsors as one JSON file, each with its filings nested.
 - [`datapackage.json`](datapackage.json): field names, types and sources ([Frictionless Data](https://specs.frictionlessdata.io/data-package/) descriptor).
 
@@ -67,7 +67,7 @@ filings = pd.read_csv("https://nonprofitnewsfeed.com/wp-content/uploads/wwdata/d
 | `name` | Name shown in the directory | Nonprofit News Feed |
 | `category` | Sponsor type | Assigned by Nonprofit News Feed AI Defined Categories |
 | `state` | State of the filing address | Form 990, as filed |
-| `tax_year` | IRS tax year of this return | Form 990, as filed |
+| `tax_year` | IRS tax year of this return (the year the fiscal year starts; group by tax_period_end instead) | Form 990, as filed |
 | `tax_period_end` | Last day of the fiscal year this return covers | Form 990, as filed |
 | `daf_eoy_value` | Value of DAFs at year end, USD | Form 990, as filed, Schedule D |
 | `daf_grants` | Grants from DAFs during the year, USD | Form 990, as filed, Schedule D |
