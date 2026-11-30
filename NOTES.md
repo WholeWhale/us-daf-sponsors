@@ -40,6 +40,7 @@ The /daf/ page carries an early estimate for the fiscal year after the latest DA
 2. For each sponsor type, compute the change in DAF assets, grants and contributions across those sponsors. A type uses the all-sponsor change when under 20% of its assets has filed.
 3. Grow each type's fiscal 2024 total (every return ending in 2024) by its change, and take the overall change.
 4. Apply that change to the DAFRC's fiscal 2024 totals.
+5. Predicted payout rate, shown on sponsor charts as a dashed segment after the last measured year: fiscal 2024 DAF grants grown by the estimated grant change, over fiscal 2024 DAF assets, from every return ending in 2024 (sponsors at $0 at year end left out). On the 2026-11-30 build: 22.9%, against 25.5% measured for fiscal 2024. The measured industry line stops at fiscal 2024 until most fiscal 2025 returns are in.
 
 Limits: the sponsors not yet on file are mostly calendar-year filers, including most community foundations (35% filed). Their 2025 ran on a different calendar than a June filer's July 2024 to June 2025 year, so their growth is borrowed from the filers of their type. The page shows the estimate only while filers cover at least half of the base year's assets.
 
