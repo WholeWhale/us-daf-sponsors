@@ -42,6 +42,18 @@ The /daf/ page carries an early estimate for the fiscal year after the latest DA
 4. Apply that change to the DAFRC's fiscal 2024 totals.
 5. Predicted payout rate, shown on sponsor charts as a dashed segment after the last measured year: fiscal 2024 DAF grants grown by the estimated grant change, over fiscal 2024 DAF assets, from every return ending in 2024 (sponsors at $0 at year end left out). On the 2026-11-30 build: 22.9%, against 25.5% measured for fiscal 2024. The measured industry line stops at fiscal 2024 until most fiscal 2025 returns are in.
 
+Back-test. For each fiscal year 2021 to 2024, the same method was run with only the sponsors that have already filed for 2025, applied to the DAFRC's prior year, and compared with the DAFRC's published figure. Miss, estimate vs published:
+
+| Fiscal year | DAF assets | Grants | Contributions | Payout rate (pts) |
+|---|---|---|---|---|
+| 2021 | +0.7% | +12.7% | -7.5% | +3.7 |
+| 2022 | +5.7% | -3.0% | +20.6% | -0.5 |
+| 2023 | -0.6% | -2.5% | -9.2% | -1.1 |
+| 2024 | +1.5% | +2.8% | -2.8% | +0.5 |
+| Average miss | 2.1% | 5.2% | 10.0% | 1.5 |
+
+The range on the page is the estimate moved by the worst miss. Contributions are shown only as a range. The misses have no steady direction, so no correction is applied. With every sponsor on file, the same method misses by 0.8% (assets), 2.1% (grants) and 1.6% (contributions), so most of the error comes from estimating December filers from June filers. The back-test uses today's data and the DAFRC's restated series, not what was on file at the time.
+
 Limits: the sponsors not yet on file are mostly calendar-year filers, including most community foundations (35% filed). Their 2025 ran on a different calendar than a June filer's July 2024 to June 2025 year, so their growth is borrowed from the filers of their type. The page shows the estimate only while filers cover at least half of the base year's assets.
 
 ## Account counts (`daf_count`)
